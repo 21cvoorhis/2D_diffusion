@@ -4,7 +4,7 @@ from mpl_toolkits.mplot3d import Axes3D
 import csv
 import os
 
-def _harmonic_avg(a, b):
+def harmonic_avg(a, b):
     if a <= 0 or b <= 0:
         # Avoid divide by 0
         return 0.0 if (a == 0 and b == 0) else (2.0 * a * b) / (a + b if (a + b) != 0 else 1e-30)
@@ -51,7 +51,7 @@ def build_diffusion_mat(nx, ny, D, Sigma_a, dx, dy,
                 # distance between centers
                 dist = 0.5 * dx[i - 1] + 0.5 * dx_i
                 # harmonic average diffusion at face
-                D_face = _harmonic_avg(D[j, i - 1], D[j, i])
+                D_face = harmonic_avg(D[j, i - 1], D[j, i])
                 # face area = dy_j (in 2D)
                 g = D_face * dy_j / dist
                 A[k, idx(i - 1, j)] = -g
@@ -81,7 +81,7 @@ def build_diffusion_mat(nx, ny, D, Sigma_a, dx, dy,
             # right face (i+1)
             if i < nx - 1:
                 dist = 0.5 * dx_i + 0.5 * dx[i + 1]
-                D_face = _harmonic_avg(D[j, i], D[j, i + 1])
+                D_face = harmonic_avg(D[j, i], D[j, i + 1])
                 g = D_face * dy_j / dist
                 A[k, idx(i + 1, j)] = -g
                 aC += g
@@ -103,7 +103,7 @@ def build_diffusion_mat(nx, ny, D, Sigma_a, dx, dy,
             # bottom face (j-1)
             if j > 0:
                 dist = 0.5 * dy[j - 1] + 0.5 * dy_j
-                D_face = _harmonic_avg(D[j - 1, i], D[j, i])
+                D_face = harmonic_avg(D[j - 1, i], D[j, i])
                 g = D_face * dx_i / dist
                 A[k, idx(i, j - 1)] = -g
                 aC += g
@@ -125,7 +125,7 @@ def build_diffusion_mat(nx, ny, D, Sigma_a, dx, dy,
             # top face (j+1)
             if j < ny - 1:
                 dist = 0.5 * dy_j + 0.5 * dy[j + 1]
-                D_face = _harmonic_avg(D[j, i], D[j + 1, i])
+                D_face = harmonic_avg(D[j, i], D[j + 1, i])
                 g = D_face * dx_i / dist
                 A[k, idx(i, j + 1)] = -g
                 aC += g

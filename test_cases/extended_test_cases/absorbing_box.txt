@@ -1,5 +1,5 @@
 Materials
-Material 1, 1, 0.1, 0.9, 3, 0
+Material 1, 1, 0.02, 0.98, 3, 0
 Material 2, 2, 1e-05, 0.99999, 2, 0
 Material Grid
 2 2 2 2 2 2 2
