@@ -1,0 +1,15 @@
+Materials
+Material 1, 1, 0.0001, 0.9999, 1, 0
+Material Grid
+1 1 1
+1 1 1
+1 1 1
+Sources
+Source 1, 1, 1.0, 2, 3
+Source Grid
+0 0 0
+0 1 0
+0 0 0
+Grid
+50.0, 50.0, 20
+2, 1, 1, 1
